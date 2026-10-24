@@ -2,7 +2,7 @@
 #define _BAOGFX_H_
 
 #define BAOGFX_H_CREATED "2026i24-1501"
-#define BAOGFX_H_VERSION "2026j12-1150"
+#define BAOGFX_H_VERSION "2026j15-2022"
 
 /*** TODO
 
@@ -17,13 +17,15 @@
 	#define BAOGFX_FRAMELEN_STATIC 200 /* for static renders */
 	#define BAOGFX_ZOOM_DEFAULT 1
 	
+	extern int G_BAOGFX_screenId;
+
 	#ifdef BAOGFX_FULLSCREEN
 		#define BAOGFX_CREATEWIN \
-			win = SDL_CreateWindow(GC_WINNAME, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, displayX, displayY, 0);\
+			win = SDL_CreateWindow(GC_WINNAME, SDL_WINDOWPOS_CENTERED_DISPLAY(G_BAOGFX_screenId), SDL_WINDOWPOS_CENTERED_DISPLAY(G_BAOGFX_screenId), displayX, displayY, 0);\
 			SDL_SetWindowFullscreen(win, SDL_WINDOW_FULLSCREEN_DESKTOP)
 	#else
 		#define BAOGFX_CREATEWIN \
-			win = SDL_CreateWindow(GC_WINNAME, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, GC_WINX_SIZE, GC_WINY_SIZE, 0)
+			win = SDL_CreateWindow(GC_WINNAME, SDL_WINDOWPOS_CENTERED_DISPLAY(G_BAOGFX_screenId), SDL_WINDOWPOS_CENTERED_DISPLAY(G_BAOGFX_screenId), GC_WINX_SIZE, GC_WINY_SIZE, 0)
 	#endif
 
 	extern uint32_t G_BAOGFX_zoom;
@@ -32,12 +34,13 @@
 		SDL_Window* win;\
 		SDL_Renderer* ren;\
 		SDL_Event ev;\
+		G_BAOGFX_screenId = display_under_mouse();\
 		int running;\
 		SDL_Init(SDL_INIT_VIDEO);\
 		SDL_ShowCursor(SDL_DISABLE);/*hide mouse cursor/pointer*/\
 		SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "nearest");/*forces nearest-neighbor to get sharp blocks instead of a blurred upscale*/\
 		SDL_DisplayMode desktopMode;\
-		SDL_GetDesktopDisplayMode(0, &desktopMode);\
+		SDL_GetDesktopDisplayMode(screenId, &desktopMode);\
 		int displayX = desktopMode.w;\
 		int displayY = desktopMode.h;\
 		int resX = desktopMode.w/G_BAOGFX_zoom;\
