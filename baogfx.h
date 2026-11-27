@@ -123,13 +123,13 @@
 /*** GLOBALS */
 	const color_t GC_colorBlack = {0, 0, 0};
 	const color_t GC_colorTermBlackYel = {28, 17, 8};
-	const color_t GC_colorTermAmber = {254, 200, 69};
+	const color_t GC_colorTermAmber = {254, 200, 69}; /* #FEC845 */
 	const color_t GC_colorWhite = {255, 255, 255};
-	const color_t GC_colorNUcalPink = {236, 36, 99};
-	const color_t GC_colorMclarenOrange = {245, 111, 35};
-	const color_t GC_colorMclarenBlack = {36, 32, 30};
+	const color_t GC_colorNUcalPink = {236, 36, 99}; /* #EC2463 */
+	const color_t GC_colorMclarenOrange = {245, 111, 35}; /* #F56F23 */
+	const color_t GC_colorMclarenBlack = {36, 32, 30}; /* #24201E */
 	const color_t GC_colorMclarenWhite = {224, 223, 231};
-	const color_t GC_colorMclarenRed = {118, 26, 8};
+	const color_t GC_colorMclarenRed = {118, 26, 8}; /* #761A08 */
 	const color_t GC_colorMclarenGrey = {115, 122, 116};
 /* GLOBALS end. */
 
